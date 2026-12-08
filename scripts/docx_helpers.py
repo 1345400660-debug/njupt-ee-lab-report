@@ -244,7 +244,12 @@ def note_line(doc, text):
 
 # ---------------------------------------------------------------- render -----
 def render(docx_path, out_dir, dpi=90):
-    """Convert docx to PDF and page PNGs with LibreOffice + Poppler."""
+    """
+    Convert docx to PDF and page PNGs with LibreOffice + Poppler.
+
+    For a 预习报告 this is an internal visual check only -- do not deliver the
+    PDF. For a 完整实验报告 the PDF is part of the deliverable.
+    """
     os.makedirs(out_dir, exist_ok=True)
     exe = "soffice" if os.environ.get("PATH") else "soffice"
     subprocess.run([exe, "--headless", "--convert-to", "pdf",

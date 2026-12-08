@@ -6,6 +6,11 @@ Copy this file into the workspace, edit the CONFIG / CONTENT block, run:
     python build_report.py
 It loads 电子报告官方格式.docx, fills the cover, removes the placeholder body
 and writes a new report. Keep the cover code untouched.
+
+Simulation values and Multisim screenshots come from the reference report --
+do not run ngspice/Multisim yourself.
+A preview report delivers the .docx only (no PDF); a complete report also
+delivers a PDF.
 """
 
 import os
@@ -25,7 +30,11 @@ from docx_helpers import (load_official_template, fill_cover, clear_placeholder_
 BASE = os.path.dirname(os.path.abspath(__file__))
 TEMPLATE = os.path.join(BASE, "电子报告官方格式.docx")
 IMG = os.path.join(BASE, "img")
-OUT = os.path.join(BASE, "实验报告_学号姓名.docx")
+
+# True = 预习报告（只交 docx，不交付 PDF）；False = 完整报告（docx + PDF）。
+PREVIEW = False
+OUT = os.path.join(BASE, "实验预习报告_学号姓名.docx" if PREVIEW
+                   else "实验报告_学号姓名.docx")
 
 # ------------------------------------------------------------------ cover ----
 doc = load_official_template(TEMPLATE)
@@ -83,5 +92,7 @@ disable_snap_for_body(doc)           # must be called before save
 doc.save(OUT)
 print("saved", OUT)
 
-# Optional: render for visual check
-# render(OUT, os.path.join(BASE, "rendered"))
+# Visual check: the PDF under rendered/ is only for checking.
+# Preview report -> keep it there, do NOT deliver it.
+# Complete report -> this PDF is delivered together with the docx.
+render(OUT, os.path.join(BASE, "rendered"))

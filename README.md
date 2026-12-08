@@ -5,10 +5,11 @@ An agent skill for building **NJUPT 电工电子实验 reports** — both
 university's official `电子报告官方格式.docx` layout.
 
 The skill encodes a complete, verified workflow: read the official template,
-compute theory values, align them with Multisim screenshots and measured
+take the simulation values / screenshots from the reference report (no
+simulation is run), compute the theory values, align them with the measured
 records, clean classmates' images (remove student numbers), generate the
-`.docx` with the correct cover/typography, render it to PDF and visually check
-every page.
+`.docx` with the correct cover/typography, and deliver only what is needed —
+a **预习报告 is `.docx` only**, a **完整实验报告 is `.docx` + PDF**.
 
 > The official template itself is **not** included. Put your own copy of
 > `电子报告官方格式.docx` next to the script (or edit the path in
@@ -21,6 +22,11 @@ every page.
   values, official indents) instead of rebuilding it.
 - **Correct body typography** — 宋体 12 pt body, 14 pt bold section headings,
   22 pt bold report title, 10.5 pt captions, `表题在上 / 图题在下`.
+- **No simulation, by design** — simulation values, waveform screenshots and
+  the Multisim circuit figure are taken from the reference report;
+  ngspice/Multisim is never run.
+- **Deliverable-aware** — 预习报告 ships as `.docx` only; 完整实验报告 ships as
+  `.docx` + PDF.
 - **`docGrid` fix** — the official template's line grid doubles the apparent
   line spacing; the helper sets `w:snapToGrid=0` for body paragraphs so
   1.32× spacing renders correctly.
@@ -107,6 +113,10 @@ njupt-ee-lab-report/
 
 - Keep the template cover paragraphs untouched; only replace their runs.
 - The template's `w:docGrid` is the most common layout bug — see `SKILL.md`.
+- 预习报告 does not deliver a PDF; the PDF used for the visual check stays
+  under `rendered/`.
+- Do not fabricate simulation data: if the reference report has none, leave the
+  simulation column blank or state that it is unavailable.
 - When reusing a classmate's screenshot, check every corner for a student
   number or name, and make sure any numbers visible in the image agree with
   the report's tables.
